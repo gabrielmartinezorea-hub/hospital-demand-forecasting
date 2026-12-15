@@ -27,7 +27,6 @@ from src.models.baseline import ERPBaselineSMA, ZeroDemandModel
 from src.models.boosting import (
     ErraticSpecialistModel,
     LightGBMDemandModel,
-    ProphetDemandModel,
     RollingXGBoostModel,
     SmoothSpecialistModel,
 )
@@ -44,7 +43,6 @@ from src.models.features import (
 from src.models.hurdle import LumpySpecialistModel, TwoStageHurdleModel
 from src.models.intermittent import (
     calibrate_croston_sba_parameters,
-    calibrate_tsb_parameters,
     croston_forecast_batch,
     sba_forecast_batch,
     tsb_forecast_batch,
@@ -296,14 +294,14 @@ class RollingOriginCrossValidator:
         # Models 5, 6, 7: Intermittent Demand Algorithms (Croston, SBA, TSB)
         # ---------------------------------------------------------------------
         Y_hist_fold = self.demand_matrix[:, : train_end + 1]
-        val_demand_matrix = self.demand_matrix[:, val_start : val_end + 1]
 
-        # Calibrate intermittent parameters on training history vs validation fold
-        best_alpha_tsb, best_beta_tsb, _ = calibrate_tsb_parameters(
-            Y_hist_fold, val_demand_matrix
-        )
+        # Strictly nested internal calibration inside Y_hist_fold (never peeking at the validation fold)
+        inner_val_len = min(val_horizon, max(1, Y_hist_fold.shape[1] // 4))
+        Y_inner_train = Y_hist_fold[:, :-inner_val_len]
+        Y_inner_val = Y_hist_fold[:, -inner_val_len:]
+
         best_alpha_c, _, best_alpha_s, _ = calibrate_croston_sba_parameters(
-            Y_hist_fold, val_demand_matrix
+            Y_inner_train, Y_inner_val
         )
 
         # Vectorized batch forecasting across all 4,115 series

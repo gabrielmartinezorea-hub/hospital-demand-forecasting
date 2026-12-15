@@ -1,7 +1,7 @@
 """Hospital ERP Heuristic Baselines and Zero Demand Predictor.
 
 Implements:
-1. ERPBaselineSMA: Simple Moving Average (SMA-4, SMA-8, SMA-12) matching hospital ERP practice.
+1. ERPBaselineSMA: Simple Moving Average (SMA-4, SMA-8, SMA-12, SMA-26) matching hospital ERP practice.
 2. ZeroDemandModel: Deterministic constant 0.0 predictor for zero-demand catalog references.
 
 Part of Milestone M1 (Article 1: Demand Forecasting Suite).

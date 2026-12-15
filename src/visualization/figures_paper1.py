@@ -923,7 +923,7 @@ def generate_fig_fan_chart_quantiles(
         if idx == 0:
             ax.legend(loc="upper right", frameon=True, facecolor="white", edgecolor="#cccccc", fontsize=8)
 
-    axes[-1].set_xlabel("Semana del Año 2025 (Semana ISO 1 a 52)", fontsize=10, fontweight="bold")
+    axes[-1].set_xlabel("Semana del Año 2025 (Semana 1 a 52)", fontsize=10, fontweight="bold")
     axes[-1].set_xlim(1, 52)
 
     fig.suptitle(

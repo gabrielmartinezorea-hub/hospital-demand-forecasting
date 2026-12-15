@@ -2,7 +2,7 @@
 
 Implements the rolling one-step-ahead forecasting engine across all 4,115 active
 pharmaceutical references for the 52 contiguous 7-day blocks of 2025 with strict anti-data leakage,
-evaluating the Specialized Suite against Hospital ERP baselines (SMA 4, 8, 12)
+evaluating the Specialized Suite against Hospital ERP baselines (SMA 4, 8, 12, 26)
 and global benchmarks.
 
 Part of Milestone 2.2 (Article 1: Demand Forecasting Suite).
@@ -190,7 +190,7 @@ def build_test_evaluation_grid(
         f"Test slice row count mismatch: expected {EXPECTED_TEST_ROWS}, got {test_slice.height}"
     )
 
-    # Verify zero null values in all 30 feature columns + rolling 26 baseline columns
+    # Verify zero null values in all 32 feature columns + rolling 26 baseline columns
     for col in FEATURE_COLUMNS:
         null_cnt = test_slice[col].null_count()
         assert null_cnt == 0, f"Anti-leakage / feature defect: column '{col}' has {null_cnt} nulls in test 2025"
@@ -624,7 +624,7 @@ def compute_benchmark_metrics(
         predictions: Dictionary mapping model names to predicted 1D arrays.
         quantiles_dict: Optional dictionary mapping model name to quantile arrays.
         candidate_models: Optional list of candidate models to evaluate. Defaults to
-            PRIMARY_BENCHMARK_MODELS (the 6 official benchmark candidates).
+            PRIMARY_BENCHMARK_MODELS (the 7 official benchmark models).
 
     Returns:
         Tuple of (global_metrics_df, stratified_metrics_df).
