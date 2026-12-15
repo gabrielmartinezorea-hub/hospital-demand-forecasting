@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software or methodological framework in your research, please cite it using the metadata below."
 title: "Adaptive machine learning forecasting for heterogeneous pharmaceutical demand in hospital pharmacy"
 type: software
-version: "1.0.0"
+version: "1.0.1"
 doi: "10.5281/zenodo.25240947"
 date-released: "2026-12-15"
 license: MIT
