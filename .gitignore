@@ -1,0 +1,27 @@
+# Private / institutional data (never commit)
+/Programacion/
+/data/
+/outputs/
+/Documentos/
+*.parquet
+*.xls
+*.xlsx
+*.tsv
+*.csv
+*.joblib
+
+# Python environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS / IDE artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

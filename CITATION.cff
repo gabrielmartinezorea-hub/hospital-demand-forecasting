@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this software or methodological framework in your research, please cite it using the metadata below."
+title: "Adaptive machine learning forecasting for heterogeneous pharmaceutical demand in hospital pharmacy"
+type: software
+version: "1.0.0"
+date-released: "2026-12-15"
+license: MIT
+repository-code: "https://github.com/gabrielmartinezorea-hub/hospital-demand-forecasting"
+authors:
+  - family-names: "Martínez Orea"
+    given-names: "Gabriel"
+    orcid: "https://orcid.org/0000-0002-5003-911X"
+    affiliation: "Hospital Pharmacy Service; Doctoral Programme in Biomedicine and Pharmacy, Universitat de València"
+  - family-names: "Merino Sanjuan"
+    given-names: "Virginia"
+    affiliation: "Department of Pharmacy and Pharmaceutical Technology and Parasitology, Faculty of Pharmacy, Universitat de València"
+  - family-names: "Ruiz Picazo"
+    given-names: "Alejandro"
+    affiliation: "Department of Engineering: Area of Pharmacy and Pharmaceutical Technology, Universidad Miguel Hernández de Elche"
+  - family-names: "González Álvarez"
+    given-names: "María Isabel"
+    affiliation: "Department of Engineering: Area of Pharmacy and Pharmaceutical Technology, Universidad Miguel Hernández de Elche"
+  - family-names: "González Álvarez"
+    given-names: "Marta"
+    affiliation: "Department of Engineering: Area of Pharmacy and Pharmaceutical Technology, Universidad Miguel Hernández de Elche"
+keywords:
+  - Machine learning
+  - Pharmacy Service, Hospital
+  - Inventory Management
+  - Forecasting
+  - Drug Costs
+  - Syntetos-Boylan segmentation
+  - Intermittent demand
