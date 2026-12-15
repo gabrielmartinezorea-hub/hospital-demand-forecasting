@@ -1,7 +1,7 @@
 """Rolling Origin Temporal Cross-Validation and Model Serialization Engine.
 
 Implements 3-fold expanding window temporal cross-validation on hospital pharmaceutical demand
-exclusively within the training period (2022-01-01 to 2024-12-31, 157 ISO weeks).
+exclusively within the training period (2022-01-01 to 2024-12-31, 157 contiguous 7-day blocks).
 Benchmarks specialized models across Syntetos-Boylan quadrants, Pareto ABC, and clinical categories
 against hospital ERP baselines, with strict anti-data-leakage verification and artifact serialization.
 
@@ -557,7 +557,7 @@ class RollingOriginCrossValidator:
         out_p = Path(output_dir)
         out_p.mkdir(parents=True, exist_ok=True)
 
-        logger.info("Training final estimators on complete 2022-2024 train set (157 ISO weeks)...")
+        logger.info("Training final estimators on complete 2022-2024 train set (157 contiguous 7-day blocks)...")
 
         # Active training subset
         # Active training subsets

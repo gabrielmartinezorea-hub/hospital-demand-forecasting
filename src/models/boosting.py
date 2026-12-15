@@ -421,15 +421,10 @@ class RollingXGBoostModel(BaseDemandModel):
 # ==============================================================================
 
 class ProphetDemandModel(BaseDemandModel):
-    """Additive decomposable time-series model wrapper for hospital pharmacy demand.
+    """Optional experimental additive time-series wrapper (not deployed in Suite_Especializada).
 
-    Specialized for the Smooth demand quadrant.
-    Features:
-    - Weekly date alignment and automatic frequency detection.
-    - Yearly Fourier seasonality (captures annual clinical cycles).
-    - Daily and intra-week seasonality disabled (weekly data).
-    - Hard non-negativity floor clipping.
-    - 100% silent logging (completely suppresses cmdstanpy, stan, and prophet warnings).
+    Requires the optional `prophet` package (not listed in requirements.txt because the
+    deployed Smooth specialist uses scale-normalized Huber LightGBM: SmoothSpecialistModel).
     """
 
     def __init__(

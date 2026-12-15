@@ -3,7 +3,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25240947.svg)](https://doi.org/10.5281/zenodo.25240947)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.11.15](https://img.shields.io/badge/Python-3.11.15-3776AB.svg)](https://www.python.org/)
-[![Deterministic](https://img.shields.io/badge/Reproducibility-random__state%3D42-success.svg)](#reproducing-all-results)
+[![Deterministic](https://img.shields.io/badge/Reproducibility-random__state%3D42-success.svg)](#4-installation--step-by-step-reproduction)
 
 Official open-source codebase and reproducibility pipeline for the research article:
 
@@ -147,8 +147,8 @@ pytest tests/ -v
 ### Step 3: Run the full pipeline on institutional or authorized anonymized data
 
 Place the processed Parquet inputs under `data/processed/`:
-- `data/processed/catalogo_segmentado.parquet` (columns: `articulo`, `codigo_nacional_6`, `descripcion`, `atc_codigo`, `cuadrante_demanda`, `pareto_abc`, `categoria_clinica`, `coste_medio_unitario`, `adi_train`, `cv2_train`)
-- `data/processed/transacciones_normalizadas.parquet` (columns: `articulo`, `fecha`, `categoria_canonica`, `cantidad_principal`)
+- `data/processed/catalogo_segmentado.parquet` (required columns read by `src/models/features.py`, `src/models/evaluation.py`, and `src/evaluation/economic_impact.py`: `articulo_raw` [or `articulo`], `codigo_nacional_6`, `descripcion`, `atc_codigo`, `cuadrante_demanda`, `pareto_abc`, `categoria_clinica`, `coste_medio_unitario`, `stock_minimo_erp`, `stock_maximo_erp`, `dias_seguridad`, `dias_abastecimiento`, `adi`, `cv2`, `es_demanda_unica`)
+- `data/processed/transacciones_normalizadas.parquet` (required columns: `articulo_raw` [or `articulo`], `fecha`, `categoria_canonica`, `cantidad_principal`)
 
 Then execute the deterministic end-to-end pipeline (`random_state=42`):
 

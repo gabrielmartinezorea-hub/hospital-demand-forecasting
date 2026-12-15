@@ -1,6 +1,6 @@
 """Feature Engineering Pipeline for Weekly Hospital Demand Forecasting.
 
-Constructs continuous weekly Cartesian demand series (4,115 articles x 157 ISO weeks)
+Constructs continuous weekly Cartesian demand series (4,115 articles x 157 contiguous 7-day blocks)
 over the strict training horizon (2022-01-01 to 2024-12-31) and computes causal autoregressive
 lags (1..12), rolling window statistics (4, 8, 12), cyclical seasonal features, and static
 clinical-economic catalog attributes with strict anti-data-leakage verification.
@@ -399,7 +399,7 @@ def filter_trainable_features(
     return df_filtered
 
 
-# Dual naming aliases for compatibility with specifications in DISPATCH.md
+# Convenience aliases for backwards compatibility with earlier module entrypoints
 generate_lag_features = add_autoregressive_lags
 generate_rolling_features = add_rolling_statistics
 generate_calendar_features = add_calendar_features

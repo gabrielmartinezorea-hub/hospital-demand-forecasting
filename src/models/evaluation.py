@@ -1,7 +1,7 @@
 """Out-of-Time Test Evaluation Pipeline (2025) for Hospital Pharmacy Demand Forecasting.
 
 Implements the rolling one-step-ahead forecasting engine across all 4,115 active
-pharmaceutical references for the 52 ISO weeks of 2025 with strict anti-data leakage,
+pharmaceutical references for the 52 contiguous 7-day blocks of 2025 with strict anti-data leakage,
 evaluating the Specialized Suite against Hospital ERP baselines (SMA 4, 8, 12)
 and global benchmarks.
 

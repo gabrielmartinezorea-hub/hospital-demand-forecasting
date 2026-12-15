@@ -5,7 +5,7 @@ Implements:
 2. Diebold-Mariano Test with Harvey-Leybourne-Newbold (HLN, 1997) finite-sample variance correction
    over the 52 weekly periods of out-of-time test demand (2025).
 3. Consolidated statistical significance benchmark table contrasting the Specialized Suite
-   against Hospital ERP baselines (SMA 4, 8, 12) and global unstratified models (p < 0.01).
+   against Hospital ERP baselines (SMA 4, 8, 12, 26) and global unstratified models (p < 0.01).
 
 Part of Milestone 2.2 (Article 1: Demand Forecasting Suite).
 """
