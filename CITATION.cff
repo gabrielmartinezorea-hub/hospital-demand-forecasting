@@ -3,6 +3,7 @@ message: "If you use this software or methodological framework in your research,
 title: "Adaptive machine learning forecasting for heterogeneous pharmaceutical demand in hospital pharmacy"
 type: software
 version: "1.0.0"
+doi: "10.5281/zenodo.25240947"
 date-released: "2026-12-15"
 license: MIT
 repository-code: "https://github.com/gabrielmartinezorea-hub/hospital-demand-forecasting"
