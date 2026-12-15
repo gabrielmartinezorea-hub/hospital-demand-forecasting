@@ -1,7 +1,7 @@
 {
   "title": "Adaptive machine learning forecasting for heterogeneous pharmaceutical demand in hospital pharmacy (Code & Reproducibility Archive)",
   "upload_type": "software",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "publication_date": "2026-12-15",
   "description": "Open-source Python implementation, causal feature engineering pipeline (32 features), quadrant-specialized forecasting estimators (scale-normalized Huber LightGBM for Smooth demand, frozen-weight Rolling XGBoost with MAD and volatility ratio for Erratic demand, 26-week causal Teunter-Syntetos-Babai for Intermittent demand, Two-Stage Hurdle LightGBM+XGBoost for Lumpy demand, and one-step causal reactivation for Zero_Demand SKUs), 56-point Syntetos-Boylan threshold sensitivity analysis, unsupervised clustering diagnostics, one-sided paired statistical hypothesis tests (Wilcoxon signed-rank and Harvey-Leybourne-Newbold Diebold-Mariano), and cost-weighted WAPE_EUR economic valuation.",
   "access_right": "open",

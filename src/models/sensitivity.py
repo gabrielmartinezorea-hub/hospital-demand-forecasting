@@ -283,7 +283,7 @@ def run_unsupervised_clustering_benchmark(
     Returns:
         Dictionary containing clustering models, metrics, and comparison table.
     """
-    # 1. Extract unique active train references (k >= 2 positive weeks)
+    # 1. Extract unique active train references (k >= 1 positive weeks; N = 2,145 active SKUs)
     ref_df = (
         test_df.select(["articulo", "adi", "cv2", "cuadrante_demanda"])
         .unique(subset=["articulo"])

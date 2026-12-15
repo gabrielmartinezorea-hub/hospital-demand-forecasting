@@ -142,9 +142,15 @@ def main() -> None:
     logger.info(f"Sensitivity grid sweep saved to {sens_path} ({len(df_sens)} configurations)")
 
     clustering_res = run_unsupervised_clustering_benchmark(test_df, predictions, random_state=42)
+    clustering_path = tables_dir / "clustering_no_supervisado_diagnostico.csv"
+    df_clustering = pd.concat(
+        [clustering_res["kmeans_metrics"], clustering_res["gmm_metrics"]],
+        ignore_index=True,
+    )
+    df_clustering.to_csv(clustering_path, index=False, encoding="utf-8")
     logger.info(
-        f"Unsupervised clustering completed: optimal GMM K={clustering_res['optimal_gmm_k']} "
-        f"in {time.time() - t0:.2f}s."
+        f"Unsupervised clustering saved to {clustering_path} "
+        f"(optimal GMM K={clustering_res['optimal_gmm_k']}) in {time.time() - t0:.2f}s."
     )
 
     # -------------------------------------------------------------------------
